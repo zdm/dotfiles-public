@@ -2,6 +2,11 @@
 
 _G.Config = {}
 
+vim.g.termfeatures = {
+    kitty_keyboard = false,
+    osc52 = false,
+}
+
 local augroup = vim.api.nvim_create_augroup( "init", { clear = true } )
 
 -- language, encoding
