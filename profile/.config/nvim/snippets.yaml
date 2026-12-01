@@ -47,8 +47,11 @@ javascript:
       trigger: continue
       body: continue;$1
     eslint-disable:
-      trigger: eslint-disable
+      trigger: /* eslint-disable */
       body: /* eslint-disable $1 */
+    eslint-enable:
+      trigger: /* eslint-enable */
+      body: /* eslint-enable $1 */
     eslint-disable-line:
       trigger: // eslint-disable-line
       body: // eslint-disable-line $1
