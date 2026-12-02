@@ -27,7 +27,6 @@ pushd "%~dp0"
 mkdir d:\apps
 mkdir d:\backup\tib
 mkdir d:\downloads
-mkdir d:\tmp
 mkdir d:\vmware
 
 rmdir /Q /S "d:\documents"
