@@ -29,9 +29,7 @@ end
 
 return {
     {
-        -- "lewis6991/gitsigns.nvim",
-        "neovim-plugins/gitsigns.nvim",
-        dev = true,
+        "lewis6991/gitsigns.nvim",
         config = function ()
             local gitsigns = require( "gitsigns" )
 

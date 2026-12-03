@@ -7,7 +7,7 @@ setlocal
 
 setx GIT_CONFIG_GLOBAL "%USERPROFILE%\.gitconfig"
 
-setx GIT_CONFIG_COUNT 5
+setx GIT_CONFIG_COUNT 7
 setx GIT_CONFIG_KEY_0 diffTool.guiDefault
 setx GIT_CONFIG_VALUE_0 true
 setx GIT_CONFIG_KEY_1 mergeTool.guiDefault
@@ -18,6 +18,10 @@ setx GIT_CONFIG_KEY_3 gpg.ssh.allowedSignersFile
 setx GIT_CONFIG_VALUE_3 "%USERPROFILE%\.config\git\ssh\allowed-signatures"
 setx GIT_CONFIG_KEY_4 gpg.ssh.revocationFile
 setx GIT_CONFIG_VALUE_4 "%USERPROFILE%\.config\git\ssh\revocatied-signatures"
+setx GIT_CONFIG_KEY_5 filter.git-crypt.smudge
+setx GIT_CONFIG_VALUE_5 "git-crypt smudge"
+setx GIT_CONFIG_KEY_6 filter.git-crypt.clean
+setx GIT_CONFIG_VALUE_6 "git-crypt clean"
 
 pacman --sync --noconfirm --needed ^
     mingw-w64-ucrt-x86_64-git ^
