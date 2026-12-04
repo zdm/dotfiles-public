@@ -93,7 +93,7 @@ javascript:
                 $1
             };
 
-            return `\${ this.constructor.name }: \${ inspect( spec ) }`;
+            return `\${ this.constructor.name }: \${ inspect( spec, options ) }`;
         }
     JSON.parse:
       trigger: JSON.parse( $1 )
