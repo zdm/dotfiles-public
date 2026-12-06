@@ -4,6 +4,10 @@ _G.Config = {}
 
 local augroup = vim.api.nvim_create_augroup( "init", { clear = true } )
 
+-- XXX default is 50
+-- XXX reset to default after config loaded
+vim.o.ttimeoutlen = 1000
+
 -- language, encoding
 if vim.fn.has( "win32" ) == 1 then
     vim.cmd( "language English" )
