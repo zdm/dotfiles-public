@@ -4,9 +4,17 @@ _G.Config = {}
 
 local augroup = vim.api.nvim_create_augroup( "init", { clear = true } )
 
--- XXX default is 50
--- XXX reset to default after config loaded
 vim.o.ttimeoutlen = 1000
+
+vim.api.nvim_create_autocmd( "VimEnter", {
+    group = augroup,
+    once = true,
+    callback = function ()
+        vim.defer_fn( function ()
+            vim.o.ttimeoutlen = 50
+        end, 500 )
+    end,
+} )
 
 -- language, encoding
 if vim.fn.has( "win32" ) == 1 then
