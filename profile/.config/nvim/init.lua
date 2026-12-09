@@ -5,14 +5,14 @@ _G.Config = {}
 local augroup = vim.api.nvim_create_augroup( "init", { clear = true } )
 
 -- NOTE: bug with microsoft terminal, when is responce too long on nvim init request
-vim.o.ttimeoutlen = 2000
+vim.o.ttimeoutlen = 3000
 vim.api.nvim_create_autocmd( "VimEnter", {
     group = augroup,
     once = true,
     callback = function ()
         vim.defer_fn( function ()
             vim.o.ttimeoutlen = 50
-        end, 1000 )
+        end, 3000 )
     end,
 } )
 
