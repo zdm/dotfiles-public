@@ -201,9 +201,6 @@ vim.api.nvim_create_autocmd( "CmdwinEnter", {
     end,
 } )
 
--- prevent create .netrwhist
-vim.g.netrw_dirhistmax = 0
-
 -- disable highlight for html comments
 vim.g.html_wrong_comments = 1
 
