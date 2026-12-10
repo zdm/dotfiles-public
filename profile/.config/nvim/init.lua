@@ -191,6 +191,16 @@ vim.api.nvim_create_autocmd( "BufEnter", {
     end,
 } )
 
+-- command windows mappings
+vim.api.nvim_create_autocmd( "CmdwinEnter", {
+    group = vim.api.nvim_create_augroup( "CustomCmdwin", { clear = true } ),
+    callback = function ()
+        vim.keymap.set( "n", "<CR>", "<CR>", { buffer = true, noremap = true } )
+        vim.keymap.set( "n", "<ESC>", "<cmd>q<CR>", { buffer = true, silent = true } )
+        vim.keymap.set( "n", "q", "<cmd>q<CR>", { buffer = true, silent = true } )
+    end,
+} )
+
 -- prevent create .netrwhist
 vim.g.netrw_dirhistmax = 0
 
