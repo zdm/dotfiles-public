@@ -53,7 +53,7 @@ vim.api.nvim_create_autocmd( "ColorScheme", {
 
 vim.api.nvim_create_autocmd( "TextYankPost", {
     callback = function ( ev )
-        vim.hl.on_yank( {
+        vim.hl.hl_op( {
             higroup="Visual",
             timeout=300
         } )
