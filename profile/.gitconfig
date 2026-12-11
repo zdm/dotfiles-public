@@ -35,11 +35,11 @@ ui = auto
 
 [color "branch"]
 # https://git-scm.com/docs/git-config#Documentation/git-config.txt-colorbranchltslotgt
-current  = bold yellow
-local    = bold green
-remote   = bold cyan
+current  = bold white red
+local    = bold cyan
+remote   = bold green
 upstream = bold magenta
-plain    = bold red
+plain    = bold yellow
 
 [color "decorate"]
 # https://git-scm.com/docs/git-config#Documentation/git-config.txt-colordecorateltslotgt
