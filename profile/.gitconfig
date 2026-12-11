@@ -50,11 +50,11 @@ tag          = bold red
 
 [color "diff"]
 # https://git-scm.com/docs/git-config#Documentation/git-config.txt-colordiffltslotgt
-context    = white bold
+context    = white
 frag       = magenta bold
 old        = red bold
 new        = green bold
-commit     = cyan bold
+commit     = cyan
 whitespace = white red
 
 [color "grep"]
