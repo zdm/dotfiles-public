@@ -162,7 +162,7 @@ local function resolve_language_tree ( parser, bufnr, row, col )
 end
 
 local function get_language_at_cursor ( bufnr )
-    if not bufnr then
+    if not bufnr or bufnr == 0 then
         bufnr = vim.api.nvim_get_current_buf()
     end
 
