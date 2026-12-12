@@ -115,8 +115,11 @@ return {
                             treesitter.install( language ):wait()
                         end
 
-                        -- `start` throws if the parser failed to install/load (no compiler, no network, etc.)
-                        enabled = pcall( vim.treesitter.start, ev.buf )
+                        enabled = vim.treesitter.language.add( language ) == true
+
+                        if enabled then
+                            vim.treesitter.start( ev.buf )
+                        end
                     else
                         vim.treesitter.stop( ev.buf )
                     end
