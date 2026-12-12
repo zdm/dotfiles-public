@@ -220,8 +220,8 @@ vim.g.vim_json_conceal = 0
 vim.g.dosbatch_colons_comment = 1
 
 -- init
-require( "config/state" )
-require( "config/keymap" )
+require( "config.state" )
+require( "config.keymap" )
 
 -- load plugins
-require( "config/lazy" )
+require( "config.lazy" )
