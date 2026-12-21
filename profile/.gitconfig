@@ -20,7 +20,6 @@ mc       = !GIT_EDITOR=true git merge --continue
 mq       = merge --quit
 mt       = mergetool
 p        = push
-pl       = pull
 r        = revert --no-edit
 ra       = revert --abort
 rc       = revert --continue --no-edit
