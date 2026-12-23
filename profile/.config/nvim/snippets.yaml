@@ -397,3 +397,9 @@ vue/javascript:
 
             const res = await upload.start();
         }
+    webpackChunkName:
+      trigger: '/* webpackChunkName: "" */'
+      body: '/* webpackChunkName: "$1" */'
+    webpackPreload:
+      trigger: "/* webpackPreload: true */"
+      body: "/* webpackPreload: true */"
