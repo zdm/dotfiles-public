@@ -142,8 +142,8 @@ javascript:
       trigger: Temporal.Instant.fromEpochMilliseconds()
       body: Temporal.Instant.fromEpochMilliseconds( $1 )
     webpackChunkName:
-      trigger: '/* webpackChunkName: "" */'
-      body: '/* webpackChunkName: "$1" */'
+      trigger: '/* webpackChunkName: "[request]" */'
+      body: '/* webpackChunkName: "[request]" */'
     webpackPreload:
       trigger: "/* webpackPreload: true */"
       body: "/* webpackPreload: true */"
