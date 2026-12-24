@@ -36,6 +36,23 @@ dosbatch:
       description: "User home folder"
       body: "%USERPROFILE%"
 
+html:
+  snippets:
+    webpackIgnore:
+      trigger: "<!-- webpackIgnore: true -->"
+      description: |-
+        Keeps the URLs of the next tag (`src`, `href`, `srcset`) as written.
+
+        Requires native HTML support (`experiments.html`).
+      body: "<!-- webpackIgnore: true -->"
+    webpackInline:
+      trigger: "<!-- webpackInline: true -->"
+      description: |-
+        Controls whether the content of the next tag is inlined into the HTML.
+
+        Takes precedence over `output.html.inline`.
+      body: "<!-- webpackInline: ${1|true,false|} -->"
+
 html/javascript:
   include: [javascript]
   snippets:
@@ -173,27 +190,119 @@ javascript:
       trigger: Temporal.Instant.fromEpochMilliseconds()
       description: "Instant from epoch ms"
       body: Temporal.Instant.fromEpochMilliseconds( $1 )
+    webpackAs:
+      trigger: "/* webpackAs: */"
+      description: |-
+        Sets the `as` attribute of the resource hint `<link>` (e.g. `"font"`, `"image"`, `"style"`).
+
+        Use it when webpack cannot guess the type from the file name.
+      body: '/* webpackAs: "$1" */'
     webpackChunkName:
       trigger: '/* webpackChunkName: "[request]" */'
-      description: "Name the webpack chunk"
-      body: '/* webpackChunkName: "[request]" */'
-    webpackPreload:
-      trigger: "/* webpackPreload: true */"
-      description: "Preload the webpack chunk"
-      body: "/* webpackPreload: true */"
+      description: |-
+        Names the chunk created for a dynamic import.
+
+        Placeholders:
+        - `[index]` — incremental number
+        - `[request]` — resolved file name
+      body: '/* webpackChunkName: "${1:[request]}" */'
+    webpackClassicWorker:
+      trigger: "/* webpackClassicWorker: */"
+      description: |-
+        Overrides for a single `type: "classic"` worker what webpack does with it:
+        - `"module"`
+        - `"preserve"`
+      body: '/* webpackClassicWorker: "${1|module,preserve|}" */'
+    webpackDefer:
+      trigger: "/* webpackDefer: true */"
+      description: |-
+        Defers module evaluation until its exports are first accessed (`import defer`).
+
+        Requires `experiments.deferImport`. For static imports, place it after `from`.
+      body: "/* webpackDefer: true */"
+    webpackEntryOptions:
+      trigger: "/* webpackEntryOptions: */"
+      description: |-
+        Passes [entry options](https://webpack.js.org/configuration/entry-context/#entry-descriptor) to the chunk of a `new Worker()`.
+
+        Example: `{ name: "my-worker" }`
+      body: '/* webpackEntryOptions: { name: "$1" } */'
+    webpackExclude:
+      trigger: "/* webpackExclude: */"
+      description: |-
+        Regular expression for dynamic imports with an expression.
+
+        Matching modules are **not** bundled.
+      body: "/* webpackExclude: /$1/ */"
+    webpackExports:
+      trigger: "/* webpackExports: */"
+      description: |-
+        Bundles only the listed exports of a dynamically imported module, reducing chunk size.
+
+        Cannot be used with destructuring assignments.
+      body: '/* webpackExports: ["${1:default}"] */'
     webpackFetchPriority:
       trigger: "/* webpackFetchPriority: */"
-      description: "Приоритет сетевой загрузки: high, low, auto"
-      body: "/* webpackFetchPriority: $1 */"
+      description: |-
+        Network fetch priority of the chunk:
+        - `"high"`
+        - `"low"`
+        - `"auto"` — browser default
+      body: '/* webpackFetchPriority: "${1|high,low,auto|}" */'
+    webpackIgnore:
+      trigger: "/* webpackIgnore: true */"
+      description: |-
+        Leaves the `import()` or `new URL()` untouched: webpack does not parse or bundle it.
+
+        Disables code splitting for that request.
+      body: "/* webpackIgnore: true */"
+    webpackInclude:
+      trigger: "/* webpackInclude: */"
+      description: |-
+        Regular expression for dynamic imports with an expression.
+
+        **Only** matching modules are bundled.
+      body: "/* webpackInclude: /$1/ */"
+    webpackMedia:
+      trigger: "/* webpackMedia: */"
+      description: |-
+        Sets the `media` attribute of the resource hint `<link>`.
+
+        Example: `"(max-width: 600px)"`
+      body: '/* webpackMedia: "$1" */'
     webpackMode:
       trigger: "/* webpackMode: */"
       description: |-
-        Режим обработки динамического импорта:
-        - `lazy` — отдельный lazy chunk для каждого модуля (по умолчанию)
-        - `lazy-once` — один общий lazy chunk для всех подходящих модулей
-        - `eager` — модули включаются в текущий chunk без дополнительных сетевых запросов
-        - `weak` — использует модуль, только если он уже загружен
-      body: "/* webpackMode: $1 */"
+        How a dynamic import is resolved:
+        - `"lazy"` — a separate lazy chunk for each module (default)
+        - `"lazy-once"` — one shared lazy chunk for all matching modules
+        - `"eager"` — included in the current chunk, no extra network requests
+        - `"weak"` — uses the module only if it is already loaded
+      body: '/* webpackMode: "${1|lazy,lazy-once,eager,weak|}" */'
+    webpackPrefetch:
+      trigger: "/* webpackPrefetch: true */"
+      description: |-
+        Fetches the chunk during browser idle time, for a **future** navigation.
+      body: "/* webpackPrefetch: true */"
+    webpackPreload:
+      trigger: "/* webpackPreload: true */"
+      description: |-
+        Fetches the chunk in parallel with its parent, for the **current** navigation.
+      body: "/* webpackPreload: true */"
+    webpackSource:
+      trigger: "/* webpackSource: true */"
+      description: |-
+        Source phase import: returns a compiled `WebAssembly.Module` without instantiating it.
+
+        Requires `experiments.sourceImport`.
+      body: "/* webpackSource: true */"
+    webpackType:
+      trigger: "/* webpackType: */"
+      description: |-
+        Sets the `type` attribute (MIME type) of the resource hint `<link>`.
+
+        Example: `"font/woff2"`
+      body: '/* webpackType: "$1" */'
 
 lua:
   snippets:
