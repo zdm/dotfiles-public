@@ -5,27 +5,35 @@ dosbatch:
   snippets:
     "%~dp0":
       trigger: "%~dp0"
+      description: "Script drive and folder"
       body: "%~dp0"
     "%~sf0":
       trigger: "%~sf0"
+      description: "Script short (8.3) path"
       body: "%~sf0"
     "%APPDATA%":
       trigger: "%APPDATA%"
+      description: "Roaming app data folder"
       body: "%APPDATA%"
     "%LOCALAPPDATA%":
       trigger: "%LOCALAPPDATA%"
+      description: "Local app data folder"
       body: "%LOCALAPPDATA%"
     "%ProgramData%":
       trigger: "%ProgramData%"
+      description: "Shared app data folder"
       body: "%ProgramData%"
     "%ProgramFiles%":
       trigger: "%ProgramFiles%"
+      description: "Program Files folder"
       body: "%ProgramFiles%"
     "%USERNAME%":
       trigger: "%USERNAME%"
+      description: "Current user name"
       body: "%USERNAME%"
     "%USERPROFILE%":
       trigger: "%USERPROFILE%"
+      description: "User home folder"
       body: "%USERPROFILE%"
 
 html/javascript:
@@ -33,45 +41,56 @@ html/javascript:
   snippets:
     alert( $1 ):
       trigger: alert
+      description: "Browser alert dialog"
       body: alert( $1 )
 
 javascript:
   snippets:
     "#core/$1":
       trigger: "#core"
+      description: "Import path from #core"
       body: "#core/$1"
     console.log( $1 ):
       trigger: console.log
+      description: "Print to console"
       body: console.log( $1 )
     continue:
       trigger: continue
+      description: "Next loop iteration"
       body: continue;$1
     eslint-disable:
       trigger: /* eslint-disable */
+      description: "Disable ESLint rules"
       body: /* eslint-disable $1 */
     eslint-enable:
       trigger: /* eslint-enable */
+      description: "Re-enable ESLint rules"
       body: /* eslint-enable $1 */
     eslint-disable-line:
       trigger: // eslint-disable-line
+      description: "Disable ESLint on this line"
       body: // eslint-disable-line $1
     eslint-disable-next-line:
       trigger: // eslint-disable-next-line
+      description: "Disable ESLint on next line"
       body: // eslint-disable-next-line $1
     for:
       trigger: for
+      description: "Counting loop"
       body: |-
         for ( let n = 0; n < 1; n++ ) {
             $1
         }
     function:
       trigger: function
+      description: "Function declaration"
       body: |-
         function $1 () {
             $2
         }
     if-else:
       trigger: if
+      description: "if / else if / else"
       body: |-
         if ( $1 ) {
             $2
@@ -84,9 +103,11 @@ javascript:
         }
     import $1 from "$2";:
       trigger: import
+      description: "Default import"
       body: import ${1:name} from "${2:module}";
     inspect:
       trigger: inspect
+      description: "Custom util.inspect output"
       body: |-
         [ Symbol.for( "nodejs.util.inspect.custom" ) ] ( depth, options, inspect ) {
             const spec = {
@@ -97,79 +118,96 @@ javascript:
         }
     JSON.parse:
       trigger: JSON.parse( $1 )
+      description: "Parse JSON string"
       body: JSON.parse( $1 )
     JSON.stringify:
       trigger: JSON.stringify( $1 )
+      description: "Serialize to JSON"
       body: JSON.stringify( $1 )
     process.exit():
       trigger: process.exit()
+      description: "Exit the process"
       body: process.exit()
     shebang:
       trigger:
         - shebang
+      description: "Script interpreter line"
       body: "#!/usr/bin/env -S node"
     Symbol.asyncDispose:
       trigger: symbol.asyncDispose
+      description: "Async disposer method"
       body: |-
         async [ Symbol.asyncDispose ] () {
             $1
         }
     Symbol.asyncIterator:
       trigger: symbol.asynciterator
+      description: "Async iterator method"
       body: |-
         async [ Symbol.asyncIterator ] () {
             $1
         }
     Symbol.dispose:
       trigger: symbol.dispose
+      description: "Disposer method"
       body: |-
         [ Symbol.dispose ] () {
             $1
         }
     Symbol.iterator:
       trigger: symbol.iterator
+      description: "Iterator method"
       body: |-
         [ Symbol.iterator ] () {
             $1
         }
     Temporal.Now.instant():
       trigger: Temporal.Now.instant()
+      description: "Current instant"
       body: Temporal.Now.instant()
     Temporal.Instant.from():
       trigger: Temporal.Instant.from()
+      description: "Instant from string"
       body: Temporal.Instant.from( $1 )
     Temporal.Instant.fromEpochMilliseconds():
       trigger: Temporal.Instant.fromEpochMilliseconds()
+      description: "Instant from epoch ms"
       body: Temporal.Instant.fromEpochMilliseconds( $1 )
     webpackChunkName:
       trigger: '/* webpackChunkName: "[request]" */'
+      description: "Name the webpack chunk"
       body: '/* webpackChunkName: "[request]" */'
     webpackPreload:
       trigger: "/* webpackPreload: true */"
+      description: "Preload the webpack chunk"
       body: "/* webpackPreload: true */"
 
 lua:
   snippets:
     for-index:
       trigger: for index
+      description: "Numeric loop"
       body: |-
         for n = $1, $2, 1 do
             $3
         end
     for-pairs:
       trigger: for pairs
+      description: "Loop over table keys"
       body: |-
         for key, value in pairs( $1 ) do
             $2
         end
     function:
       trigger: function
+      description: "Function declaration"
       body: |-
         function $1 ()
             $2
         end
     if-else:
       trigger: if
+      description: "if / elseif / else"
       body: |-
         if $1 then
             $2
@@ -181,26 +219,32 @@ lua:
     shebang:
       trigger:
         - shebang
+      description: "Script interpreter line"
       body: "#!/usr/bin/env -S lua"
     vim.json.decode( $1 ):
       trigger: vim.json.decode
+      description: "Parse JSON string"
       body: vim.json.decode( $1 )
     vim.json.encode( $1 ):
       trigger: vim.json.encode
+      description: "Serialize to JSON"
       body: vim.json.encode( $1 )
     vim.print( $1 ):
       trigger: vim.print
+      description: "Pretty-print values"
       body: vim.print( $1 )
 
 markdown:
   snippets:
     caution:
       trigger: caution
+      description: "Caution alert block"
       body: |-
         > \\[!CAUTION]
         > $1
     details:
       trigger: details
+      description: "Collapsible section"
       body: |-
         <details>
             <summary>$1</summary>
@@ -210,16 +254,19 @@ markdown:
         </details>
     important:
       trigger: important
+      description: "Important alert block"
       body: |-
         > \\[!IMPORTANT]
         > $1
     note:
       trigger: note
+      description: "Note alert block"
       body: |-
         > \\[!NOTE]
         > $1
     tabs:
       trigger: tabs
+      description: "Docsify tabs"
       body: |-
         <!-- tabs:start -->
 
@@ -234,11 +281,13 @@ markdown:
         <!-- tabs:end -->
     tip:
       trigger: tip
+      description: "Tip alert block"
       body: |-
         > \\[!TIP]
         > $1
     warning:
       trigger: warning
+      description: "Warning alert block"
       body: |-
         > \\[!WARNING]
         > $1
@@ -247,18 +296,22 @@ peggy:
   snippets:
     console.log( $1 ):
       trigger: console.log
+      description: "Print to console"
       body: console.log( $1 )
     continue:
       trigger: continue
+      description: "Next loop iteration"
       body: continue;$1
     for:
       trigger: for
+      description: "Counting loop"
       body: |-
         for ( let n = 0; n < 1; n++ ) {
             $1
         }
     if-else:
       trigger: if
+      description: "if / else if / else"
       body: |-
         if ( $1 ) {
             $2
@@ -271,18 +324,22 @@ peggy:
         }
     JSON.parse:
       trigger: JSON.parse( $1 )
+      description: "Parse JSON string"
       body: JSON.parse( $1 )
     JSON.stringify:
       trigger: JSON.stringify( $1 )
+      description: "Serialize to JSON"
       body: JSON.stringify( $1 )
     process.exit():
       trigger: process.exit()
+      description: "Exit the process"
       body: process.exit()
 
 sh:
   snippets:
     case:
       trigger: case
+      description: "case on first argument"
       body: |-
         case "\$1" in
             $1)
@@ -294,21 +351,25 @@ sh:
         esac
     echo:
       trigger: echo
+      description: "Print a line"
       body: echo $1
     for:
       trigger: for
+      description: "Loop over a list"
       body: |-
         for $1 in $2; do
             $3
         done
     function:
       trigger: function
+      description: "Function declaration"
       body: |-
         function $1() {
             $2
         }
     if-else:
       trigger: if
+      description: "if / elif / else"
       body: |-
         if [[ $1 ]]; then
             $2
@@ -320,6 +381,7 @@ sh:
     shebang:
       trigger:
         - shebang
+      description: "Bash header, strict mode"
       body: |-
         #!/usr/bin/env -S bash
 
@@ -332,6 +394,7 @@ sql:
   snippets:
     function:
       trigger: CREATE FUNCTION
+      description: "PL/pgSQL function"
       body: |-
         CREATE FUNCTION $1 ( p_ text ) RETURNS text AS \$\$
         DECLARE
@@ -342,6 +405,7 @@ sql:
         \$\$ LANGUAGE plpgsql;
     trigger:
       trigger: CREATE TRIGGER
+      description: "Trigger with its function"
       body: |-
         CREATE FUNCTION $1_after_update_or_delete_trigger () RETURNS TRIGGER AS \$\$
         DECLARE
@@ -357,12 +421,14 @@ vim:
   snippets:
     function:
       trigger: function
+      description: "Function declaration"
       body: |-
         function! $1 ()
             $2
         endfunction
     if-else:
       trigger: if
+      description: "if / elseif / else"
       body: |-
         if $1
             $2
@@ -376,12 +442,15 @@ vue:
   snippets:
     ext-dialog:
       trigger: ext-dialog
+      description: "Ext JS dialog"
       body: "<ext-dialog title=\"\" width=\"90%\" height=\"90%\" scrollable=\"true\" closable=\"true\" draggable=\"false\" closeAction=\"hide\" hideOnMaskTap=\"true\" layout=\"fit\">\n\t$1\n</ext-dialog>"
     ext-file:
       trigger: ext-file
+      description: "Upload file button"
       body: <ext-filebutton text="Upload" @change="upload"/>
     grid:
       trigger: ext-grid
+      description: "Ext JS grid"
       body: "<ext-grid layout=\"fit\" plugins='[{\"type\":\"gridviewoptions\"},{\"type\":\"gridsummaryrow\"},{\"type\":\"listpaging\",\"noMoreRecordsText\":\"\",\"autoPaging\":false}]' itemConfig='{\"viewmodel\":true}' multicolumnSort=\"true\" @ready=\"gridReady\">\n\t$1\n</ext-grid>"
 
 vue/javascript:
@@ -389,9 +458,11 @@ vue/javascript:
   snippets:
     mount component:
       trigger: mount dialog
+      description: "Mount a dialog component"
       body: const cmp = await this.\$mount( ${1:component} );
     upload:
       trigger: upload
+      description: "File upload handler"
       body: |-
         async upload ( e ) {
             const button = e.detail.sender,

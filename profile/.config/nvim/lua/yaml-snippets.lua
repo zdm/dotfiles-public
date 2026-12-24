@@ -235,6 +235,25 @@ local function get_language_at_cursor ( bufnr )
     return languages
 end
 
+local function create_item ( trigger, snippet_data, filetype, kind )
+    local documentation = "````" .. filetype .. "\n" .. snippet_data.body .. "\n````"
+
+    if snippet_data.description then
+        documentation = snippet_data.description .. "\n\n" .. documentation
+    end
+
+    return {
+        label = trigger,
+        kind = kind,
+        insertText = snippet_data.body,
+        insertTextFormat = INSERT_TEXT_FORMAT_SNIPPET,
+        documentation = {
+            kind = "markdown",
+            value = documentation,
+        },
+    }
+end
+
 local function load_snippets ( snippets_path )
     local yaml = require( "tinyyaml" )
 
@@ -288,33 +307,19 @@ local function load_snippets ( snippets_path )
     local result = {}
 
     for language, language_data in pairs( snippets ) do
-        for snippet_name, snippet_data in pairs( language_data ) do
-            result[ language ] = result[ language ] or {}
+        local filetype = string.match( language, "[^/]+$" )
 
-            if type( snippet_data.trigger ) == "string" then
-                table.insert( result[ language ], {
-                    label = snippet_data.trigger,
-                    kind = kinds.Snippet,
-                    insertText = snippet_data.body,
-                    insertTextFormat = INSERT_TEXT_FORMAT_SNIPPET,
-                    documentation = {
-                        kind = "markdown",
-                        value = snippet_data.description or snippet_data.body,
-                    },
-                } )
-            else
-                for index, trigger in ipairs( snippet_data.trigger ) do
-                    table.insert( result[ language ], {
-                        label = trigger,
-                        kind = kinds.Snippet,
-                        insertText = snippet_data.body,
-                        insertTextFormat = INSERT_TEXT_FORMAT_SNIPPET,
-                        documentation = {
-                            kind = "markdown",
-                            value = snippet_data.description or snippet_data.body,
-                        },
-                    } )
-                end
+        result[ language ] = {}
+
+        for snippet_name, snippet_data in pairs( language_data ) do
+            local triggers = snippet_data.trigger
+
+            if type( triggers ) == "string" then
+                triggers = { triggers }
+            end
+
+            for _, trigger in ipairs( triggers ) do
+                table.insert( result[ language ], create_item( trigger, snippet_data, filetype, kinds.Snippet ) )
             end
         end
     end
