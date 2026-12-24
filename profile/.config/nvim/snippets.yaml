@@ -181,6 +181,19 @@ javascript:
       trigger: "/* webpackPreload: true */"
       description: "Preload the webpack chunk"
       body: "/* webpackPreload: true */"
+    webpackFetchPriority:
+      trigger: "/* webpackFetchPriority: */"
+      description: "Приоритет сетевой загрузки: high, low, auto"
+      body: "/* webpackFetchPriority: $1 */"
+    webpackMode:
+      trigger: "/* webpackMode: */"
+      description: |-
+        Режим обработки динамического импорта:
+        - `lazy` — отдельный lazy chunk для каждого модуля (по умолчанию)
+        - `lazy-once` — один общий lazy chunk для всех подходящих модулей
+        - `eager` — модули включаются в текущий chunk без дополнительных сетевых запросов
+        - `weak` — использует модуль, только если он уже загружен
+      body: "/* webpackMode: $1 */"
 
 lua:
   snippets:
